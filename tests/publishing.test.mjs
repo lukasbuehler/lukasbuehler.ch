@@ -37,7 +37,9 @@ function checkPages(directory = "dist") {
     assert.equal(schema["@context"], "https://schema.org");
     const node = (type) =>
       schema["@graph"].find((item) => item["@type"] === type);
-    assert.equal(node("Person").name, "Lukas Bühler");
+    assert.equal(node("Person").name, "Lukas Martin Bühler");
+    assert.ok(node("Person").alternateName.includes("Lukas Bühler"));
+    assert.ok(node("Person").sameAs.includes("https://github.com/lukasbuehler"));
     assert.equal(node("WebSite").url, "https://lukasbuehler.ch/");
     if (path.endsWith("about/index.html"))
       assert.ok(node("AboutPage").mainEntity);

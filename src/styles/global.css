@@ -122,6 +122,17 @@ p {
   line-height: 0.91;
   letter-spacing: -0.075em;
 }
+.intro-role {
+  margin-top: 26px;
+  font-size: clamp(17px, 1.5vw, 21px);
+  letter-spacing: -0.02em;
+  color: var(--muted);
+}
+.page-intro > p.about-role {
+  margin-top: 10px;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
 .intro-copy {
   align-self: end;
   padding: 0 0 3px 8%;
@@ -468,6 +479,9 @@ figcaption {
   }
   .home-intro h1 {
     font-size: clamp(76px, 21vw, 120px);
+  }
+  .intro-role {
+    margin-top: 18px;
   }
   .intro-copy {
     margin-top: 35px;

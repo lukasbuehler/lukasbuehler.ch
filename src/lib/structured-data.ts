@@ -26,8 +26,29 @@ export function structuredData({
     {
       "@type": "Person",
       ...person,
-      name: "Lukas Bühler",
+      name: "Lukas Martin Bühler",
+      alternateName: ["Lukas Bühler", "Lukas Buehler", "Lukas Martin Buehler"],
+      givenName: "Lukas",
+      additionalName: "Martin",
+      familyName: "Bühler",
+      jobTitle: ["Robotics Engineer", "Software Engineer"],
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "ETH Zürich",
+        url: "https://ethz.ch/",
+      },
+      knowsAbout: [
+        "Robotics",
+        "Imitation learning",
+        "Computer vision",
+        "SLAM",
+        "Software engineering",
+      ],
       url: absolute("/about/"),
+      sameAs: [
+        "https://github.com/lukasbuehler",
+        "https://www.linkedin.com/in/lbuehler/",
+      ],
     },
     {
       "@type": "WebSite",
