@@ -10,7 +10,8 @@
     "astro": "astro",
     "check": "astro check",
     "format": "prettier --write .",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "drafts": "node scripts/drafts.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.12",

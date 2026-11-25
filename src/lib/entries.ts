@@ -10,6 +10,10 @@ export async function publishedEntries() {
   const entries = await getCollection("entries", ({ data }) => !data.draft);
   const known = new Set(entries.map(entryUrl));
   for (const entry of entries) {
+    if (entry.body?.includes("TODO(lukas)"))
+      throw new Error(
+        `${entry.id} is published but still has TODO(lukas) markers`,
+      );
     for (const target of linkedPaths(entry)) {
       if (!known.has(target))
         throw new Error(

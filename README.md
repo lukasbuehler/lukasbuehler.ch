@@ -46,6 +46,17 @@ Set `draft: false` to include a page in the site. Published notes require a `pub
 
 A `kind: project` page lives at `/projects/filename/`; a note lives at `/notes/filename/`. Keep a note’s kind stable when it leads to a project: create a project overview and link the two instead of moving the original note.
 
+## Agent drafts
+
+Agents working in other projects can draft notes and project pages with the `garden-draft` skill (`skills/garden-draft/SKILL.md`, linked into `~/.agents/skills/` and `~/.claude/skills/`). It writes through `scripts/drafts.mjs` into `drafts/<slug>/`, a gitignored inbox that the content loader never reads. Agents follow `docs/writing-style.md` and two published exemplars, and mark anything only you can answer as `TODO(lukas): …`.
+
+```sh
+npm run drafts -- list            # drafts waiting for review
+npm run drafts -- promote <slug>  # move into src/content/entries/, still draft: true
+```
+
+`promote` copies the draft's media into `public/` and rewrites its `./file` paths. Publishing is still a manual `draft: false`. A published entry that still contains `TODO(lukas)` fails the build. See `drafts/README.md` for details.
+
 ## Connect pages
 
 ```md

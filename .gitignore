@@ -34,3 +34,6 @@ output/
 /private-assets/
 
 .vscode/
+# Agent-written drafts awaiting review (see drafts/README.md)
+/drafts/*
+!/drafts/README.md
