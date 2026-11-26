@@ -5,6 +5,7 @@
   "scripts": {
     "prepare": "node scripts/setup-hooks.mjs",
     "dev": "astro dev",
+    "dev:drafts": "GARDEN_PREVIEW_DRAFTS=1 astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",

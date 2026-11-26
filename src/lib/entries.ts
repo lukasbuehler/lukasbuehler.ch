@@ -6,11 +6,17 @@ export const projectGroups = [
 export type Entry = CollectionEntry<"entries">;
 export const entryUrl = (entry: Entry) =>
   `/${entry.data.kind === "project" ? "projects" : "notes"}/${entry.id}/`;
+// `npm run dev:drafts` previews drafts too. Never in a build.
+const previewDrafts =
+  import.meta.env.DEV && process.env.GARDEN_PREVIEW_DRAFTS === "1";
 export async function publishedEntries() {
-  const entries = await getCollection("entries", ({ data }) => !data.draft);
+  const entries = await getCollection(
+    "entries",
+    ({ data }) => !data.draft || previewDrafts,
+  );
   const known = new Set(entries.map(entryUrl));
   for (const entry of entries) {
-    if (entry.body?.includes("TODO(lukas)"))
+    if (!entry.data.draft && entry.body?.includes("TODO(lukas)"))
       throw new Error(
         `${entry.id} is published but still has TODO(lukas) markers`,
       );

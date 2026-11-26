@@ -19,7 +19,7 @@ const box = (style: Record<string, unknown>, children: unknown) => ({
   props: { style: { display: "flex", ...style }, children },
 });
 
-async function projectImage(src: string) {
+async function entryImage(src: string) {
   const root = resolve("public");
   const path = resolve(root, src.replace(/^\//, ""));
   if (
@@ -41,10 +41,7 @@ async function projectImage(src: string) {
 export async function renderSharingCard(entry: Entry) {
   const { data } = entry;
   const title = data.shareTitle ?? data.title;
-  const image =
-    data.kind === "project" && data.image
-      ? await projectImage(data.image.src)
-      : undefined;
+  const image = data.image ? await entryImage(data.image.src) : undefined;
   const label =
     data.kind === "note"
       ? "Note"

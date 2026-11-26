@@ -9,6 +9,7 @@ import {
 } from "node:fs";
 import { execFileSync, spawnSync } from "node:child_process";
 import { join, relative } from "node:path";
+import sharp from "sharp";
 
 const build = () =>
   execFileSync(process.execPath, ["node_modules/astro/astro.js", "build"], {
@@ -91,7 +92,7 @@ function checkPages(directory = "dist") {
   }
 }
 
-test("published output, MD/MDX maths, backlinks, and draft boundaries", () => {
+test("published output, MD/MDX maths, backlinks, and draft boundaries", async () => {
   const fixtures = [
     "garden-check-md.md",
     "garden-check-mdx.mdx",
@@ -125,8 +126,8 @@ test("published output, MD/MDX maths, backlinks, and draft boundaries", () => {
     assert.ok(!read("dist/llms.txt").includes("authoring-example"));
     assert.ok(!sitemap.includes("authoring-example"));
     assert.ok(!sitemap.includes("/workspace"));
-    const header = (title) =>
-      `---\ntitle: ${title}\ndescription: Publishing integration fixture\nkind: note\ndraft: false\npublished: 2026-09-12\n---\n\n`;
+    const header = (title, extra = "") =>
+      `---\ntitle: ${title}\ndescription: Publishing integration fixture\nkind: note\ndraft: false\npublished: 2026-09-12\n${extra}---\n\n`;
     const body =
       String.raw`Inline $z = f_\theta(x)$.
 
@@ -145,7 +146,13 @@ A [[projects/pk-spot|wiki link]].
       join(content, fixtures[0]),
       header("Markdown fixture") + body,
     );
-    writeFileSync(join(content, fixtures[1]), header("MDX fixture") + body);
+    writeFileSync(
+      join(content, fixtures[1]),
+      header(
+        "MDX fixture",
+        "image:\n  src: /images/projects/aviz-mk1.png\n  alt: Fixture image\n",
+      ) + body,
+    );
     // Omitted draft is private by default.
     writeFileSync(
       join(content, fixtures[2]),
@@ -168,6 +175,18 @@ A [[projects/pk-spot|wiki link]].
       assert.match(html, /HTML authoring works/);
       assert.match(html, /<code>\[\[projects\/this-is-code\]\]<\/code>/);
     }
+    // A note with an image gets it on its sharing card; one without does not.
+    // The sampled corner of the image box is plain paper (red 245) otherwise.
+    const imageCorner = async (id) =>
+      (
+        await sharp(
+          await sharp(`dist/sharing/${id}.png`)
+            .extract({ left: 1000, top: 420, width: 150, height: 65 })
+            .toBuffer(),
+        ).stats()
+      ).channels[0].mean;
+    assert.equal(await imageCorner("garden-check-md"), 245);
+    assert.notEqual(await imageCorner("garden-check-mdx"), 245);
     assert.ok(!existsSync("dist/notes/garden-check-private/index.html"));
     assert.ok(!existsSync("dist/sharing/garden-check-private.png"));
     assert.ok(!read("dist/sitemap-0.xml").includes("garden-check-private"));

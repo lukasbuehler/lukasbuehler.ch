@@ -11,7 +11,10 @@ const { kind, title, description } = Astro.props;
 const entries = (await publishedEntries()).filter((e) => e.data.kind === kind);
 if (kind === "note")
   entries.sort(
-    (a, b) => b.data.published!.getTime() - a.data.published!.getTime(),
+    // Undated notes are drafts in a preview; list them first.
+    (a, b) =>
+      (b.data.published?.getTime() ?? Infinity) -
+      (a.data.published?.getTime() ?? Infinity),
   );
 ---
 
