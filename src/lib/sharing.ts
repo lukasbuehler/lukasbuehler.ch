@@ -92,6 +92,8 @@ export async function renderCard({
         lineHeight: 1.1,
         letterSpacing: "-0.045em",
         overflowWrap: "break-word",
+        // Even line lengths, so no word is left alone on the last line.
+        textWrap: "balance",
       },
       title,
     );
