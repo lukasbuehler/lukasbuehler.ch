@@ -141,7 +141,7 @@ But both new fighters lost to the starting fighter. The full-loss fighter went 3
 
 This time the cause was in one of my own rules.
 If the time limit costs as much as a loss, a risky attack costs nothing. You were going to lose that game anyway.
-Training did what the rules paid for. It produced ducks that gamble.
+Training did what the rules said. It produced ducks that gamble.
 
 So I started a third run, the half-loss run. The time limit costs only half a loss, and the starting fighter stays in the opponent pool for good, in a quarter of the games.
 That stopped the regression. Over 512 games the half-loss fighter and the starting fighter each won 16%, and the half-loss fighter beat the reckless contact fighter 36% to 12%.
@@ -155,7 +155,7 @@ So the milder time limit slows the drift towards gambling. It does not stop it.
 
 While watching the clips I noticed ducks pushing backwards against the opponent. That is unrealistic. A duck cannot see behind itself.
 
-It was real, and it got worse with training: the opponent was behind the duck in 6% of touching time for the starting fighter and 35% for the contact fighter.
+This was a real thing, and it got worse with training: the opponent was behind the duck in 6% of touching time for the starting fighter and 35% for the contact fighter.
 (That is from nine clips per fighter, so rough.)
 
 Until then every duck knew the opponent's exact position, orientation and speed in all directions.
@@ -178,7 +178,7 @@ It kept its balance and still met the opponent in 98% of games, while seeing it 
 
 Good news for bolting on. But how does a blind duck find its opponent?
 
-It does not find it. Both ducks walk to the center of the ring, and the other one happens to be there.
+It does not find it. Both ducks walk to the center of the ring, and the other one happens to be there because it does the same.
 
 ![Games with contact when inputs are removed](/images/notes/microduck-fight-club/chart_navigate.png)
 
