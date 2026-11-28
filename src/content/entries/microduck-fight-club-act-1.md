@@ -5,7 +5,7 @@ kind: note
 draft: false
 featured: 1
 topics: ["Robotics", "Reinforcement learning", "Simulation"]
-published: 2026-11-26
+published: 2026-11-28
 image:
   src: /images/notes/microduck-fight-club/microduck_fight_club_wide.webp
   alt: "Two Microduck robots in front of a green brick wall. The front one holds a pink bar of soap stamped Fight Club in its beak."
