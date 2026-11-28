@@ -3,7 +3,7 @@ title: Coding is not fun anymore
 description: Coding agents made the small puzzles of programming optional, and I didn't realize how much I'd miss them.
 kind: note
 draft: false
-featured: 1
+featured: 2
 published: 2026-11-11
 ---
 
