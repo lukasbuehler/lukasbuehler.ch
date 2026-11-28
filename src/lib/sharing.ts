@@ -50,7 +50,7 @@ export async function renderSharingCard(entry: Entry) {
         : (data.projectType ??
           (data.projectGroup === "academic"
             ? "Academic project"
-            : "School project"));
+            : "Archived project"));
   const date =
     data.kind === "note" && data.published
       ? new Intl.DateTimeFormat("en-GB", {
