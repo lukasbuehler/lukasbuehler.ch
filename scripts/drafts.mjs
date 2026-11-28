@@ -90,9 +90,9 @@ function newDraft(args) {
     fail("--project-group and --project-type are only for projects");
   if (
     v["project-group"] &&
-    !["personal", "academic"].includes(v["project-group"])
+    !["personal", "academic", "school"].includes(v["project-group"])
   )
-    fail('--project-group must be "personal" or "academic"');
+    fail('--project-group must be "personal", "academic" or "school"');
   if (v.image && !v["image-alt"]?.trim()) fail("--image needs --image-alt");
 
   const links = v.link.map((raw) => {

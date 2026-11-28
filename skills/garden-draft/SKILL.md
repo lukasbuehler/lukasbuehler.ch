@@ -72,7 +72,7 @@ node /Users/lukas/development/personal/digital_garden/scripts/drafts.mjs new \
 | `--title`, `--description` | Required, non-empty. See the style guide for the form. |
 | `--topics` | Comma-separated, short, capitalised like existing entries (`Robotics`, `Machine learning`). |
 | `--status` | Projects: a factual state, such as `Live on web` or `Master's thesis · ETH Zürich · 2026`. |
-| `--project-group`, `--project-type` | Projects only. `personal` (default) or `academic`; type such as `Semester project`. |
+| `--project-group`, `--project-type` | Projects only. `personal` (default), `academic` or `school`; type such as `Semester project`. |
 | `--link` | Repeatable, `Label|https://url`. Public URLs only. |
 | `--image`, `--image-alt`, `--image-caption` | Project cover image. Copied into the draft. |
 | `--asset` | Repeatable. Extra images or videos the body references as `./name`. |

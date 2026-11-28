@@ -45,9 +45,12 @@ export async function renderSharingCard(entry: Entry) {
   const label =
     data.kind === "note"
       ? "Note"
-      : data.projectGroup === "academic"
-        ? (data.projectType ?? "Academic project")
-        : "Personal project";
+      : data.projectGroup === "personal"
+        ? "Personal project"
+        : (data.projectType ??
+          (data.projectGroup === "academic"
+            ? "Academic project"
+            : "School project"));
   const date =
     data.kind === "note" && data.published
       ? new Intl.DateTimeFormat("en-GB", {

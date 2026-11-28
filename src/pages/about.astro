@@ -1,5 +1,28 @@
 ---
 import GardenLayout from "../layouts/GardenLayout.astro";
+import { entryUrl, publishedEntries } from "../lib/entries";
+// Listed only once the linked project page is published.
+const recognition = [
+  {
+    slug: "speaking-radar",
+    award: "DART Next Gen Award",
+    context: "bugnplay.ch, 2018",
+  },
+  {
+    slug: "agrico",
+    award: "1st place, Swiss jury and audience prizes",
+    context: "Italia e Svizzera verso l'Expo 2015, 2015",
+  },
+];
+const entries = await publishedEntries();
+const awards = recognition.flatMap((item) => {
+  const entry = entries.find(
+    (e) => e.id === item.slug && e.data.kind === "project",
+  );
+  return entry
+    ? [{ ...item, title: entry.data.title, url: entryUrl(entry) }]
+    : [];
+});
 ---
 
 <GardenLayout
@@ -15,17 +38,21 @@ import GardenLayout from "../layouts/GardenLayout.astro";
     <div class="section-label">Me & this digital garden</div>
     <div class="prose">
       <p>
-        I like to build stuff, mostly software and robots. My interests include robotics, software, AI, skiing and Parkour. I’m building{" "}
-        <a href="/projects/pk-spot/">PK Spot</a>, a parkour app, and I have many more {" "}
-        <a href="/projects">projects</a>.
+        I like to build stuff, mostly software and robots. My interests include
+        robotics, software, AI, skiing and Parkour. I’m building{" "}
+        <a href="/projects/pk-spot/">PK Spot</a>, a parkour app, and I have many
+        more <a href="/projects">projects</a>.
       </p>
       <h2>My background</h2>
       <p>
-        I grew up in Switzerland and studied Computational Science and Engineering (CSE) at ETH Zürich, majoring in robotics. For my
-        <a href="/projects/relative-imitation-learning-uav/">master’s thesis</a> at the
-        Autonomous Systems Lab, I transferred learned behaviour from a robotic arm to a
-        fully actuated drone.
-        I was always interested in science and software and wanted to solve meaningful problems.
+        I grew up in Switzerland and studied Computational Science and
+        Engineering (CSE) at ETH Zürich, majoring in robotics. For my
+        <a href="/projects/relative-imitation-learning-uav/">
+          master’s thesis
+        </a>{" "}
+        at the Autonomous Systems Lab, I transferred learned behaviour from a
+        robotic arm to a fully actuated drone. I was always interested in
+        science and software and wanted to solve meaningful problems.
       </p>
       <h2>A place for work in progress</h2>
       <p>
@@ -36,13 +63,36 @@ import GardenLayout from "../layouts/GardenLayout.astro";
       <p>
         Some pages will be short. Others will grow as I learn more. You can
         start with the <a href="/projects/">projects</a>, or follow a question
-        through the <a href="/notes/">notes</a>, or read the <a href="/notes/digital-garden">first note</a>.
+        through the <a href="/notes/">notes</a>, or read the{" "}
+        <a href="/notes/digital-garden">first note</a>.
       </p>
+      {awards.length > 0 && (
+        <>
+          <h2>Recognition</h2>
+          <ul>
+            {awards.map(({ award, title, url, context }) => (
+              <li>
+                {award} for <a href={url}>{title}</a>, {context}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
       <h2>Elsewhere</h2>
       <ul>
-        <li><a href="https://github.com/lukasbuehler" rel="me">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/lbuehler/" rel="me">LinkedIn</a></li>
-        <li><a href="mailto:contact@lukasbuehler.ch">contact@lukasbuehler.ch</a></li>
+        <li>
+          <a href="https://github.com/lukasbuehler" rel="me">
+            GitHub
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/lbuehler/" rel="me">
+            LinkedIn
+          </a>
+        </li>
+        <li>
+          <a href="mailto:contact@lukasbuehler.ch">contact@lukasbuehler.ch</a>
+        </li>
       </ul>
     </div>
   </div>

@@ -8,7 +8,7 @@ const entries = defineCollection({
       shareTitle: z.string().max(160).optional(),
       description: z.string(),
       kind: z.enum(["note", "project"]),
-      projectGroup: z.enum(["personal", "academic"]).default("personal"),
+      projectGroup: z.enum(["personal", "academic", "school"]).default("personal"),
       projectType: z.string().optional(),
       draft: z.boolean().default(true),
       featured: z.number().optional(),
